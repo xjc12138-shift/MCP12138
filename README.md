@@ -2,6 +2,8 @@
 
 一个基于 [MCP（Model Context Protocol）](https://modelcontextprotocol.io) Python SDK 的最小 MCP Server 示例，通过 **stdio** 传输向大模型客户端暴露工具能力。
 
+仓库地址：<https://github.com/xjc12138-shift/MCP12138>
+
 ## 功能
 
 | 工具名 | 描述 | 返回值 |
@@ -11,9 +13,11 @@
 ## 目录结构
 
 ```
-data-tool-xjc/
+.
 ├── mcp-server-stdio.py   # MCP Server 入口，定义工具并启动 stdio 服务
 ├── requirements.txt      # 依赖清单
+├── chatmcp.yaml          # MCP 托管/发布描述文件
+├── LICENSE
 └── README.md
 ```
 
@@ -24,7 +28,11 @@ data-tool-xjc/
 
 ## 安装
 
+从源码安装：
+
 ```bash
+git clone https://github.com/xjc12138-shift/MCP12138.git
+cd MCP12138
 pip install -r requirements.txt
 ```
 
@@ -56,7 +64,7 @@ def get_time():
   "mcpServers": {
     "data-tool-xjc": {
       "command": "python",
-      "args": ["e:/xue xi/pychram/LangGraph/data-tool-xjc/mcp-server-stdio.py"]
+      "args": ["/absolute/path/to/MCP12138/mcp-server-stdio.py"]
     }
   }
 }
@@ -83,3 +91,7 @@ tools = await client.get_tools()
 - `command` 建议使用当前环境的绝对路径（例如 `E:\soft\Anaconda\envs\env\python.exe`），避免因 PATH 找不到解释器导致 `FileNotFoundError`。
 - stdio 传输只适合本地进程调用，如需公网共享请改用 `streamable_http` 或 SSE 传输。
 - 若客户端报 `Connection closed`，先在终端用同样的 `command` + `args` 手动启动一次，确认服务端没有启动即退出的错误。
+
+## License
+
+[MIT](LICENSE)
