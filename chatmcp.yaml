@@ -1,0 +1,17 @@
+name: data-tool-xjc
+description: 提供当前日期查询的 MCP 服务，返回 YYYY-MM-DD 格式的年月日
+version: 1.0.0
+author: https://github.com/xjc12138-shift/MCP12138
+repository: https://github.com/xjc12138-shift/MCP12138.git
+license: MIT
+runtime: python
+transport: stdio
+
+command: python
+args:
+  - mcp-server-stdio.py
+env: {}
+
+tools:
+  - name: get_time
+    description: 返回当前的年月日，格式 YYYY-MM-DD
